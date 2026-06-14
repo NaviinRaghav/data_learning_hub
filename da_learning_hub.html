@@ -1,0 +1,708 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Complete Data Analyst Interview Preparation Hub — SQL, Python, Pandas, Power BI, Excel, Statistics. 500+ interview questions with full answers, learning roadmap, and career guidance.">
+<meta name="keywords" content="data analyst interview questions, SQL interview, Python Pandas, Power BI DAX, Excel VLOOKUP, data analysis, interview preparation">
+<meta name="author" content="DA Learning Hub — Naveen Raghav">
+<title>DA Learning Hub | Complete Interview Preparation</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --bg:#f8fafc;--bg2:#ffffff;--bg3:#f1f5f9;
+  --text:#0f172a;--text2:#475569;--text3:#94a3b8;
+  --border:#e2e8f0;--primary:#6366f1;--primary2:#4f46e5;
+  --success:#10b981;--warning:#f59e0b;--danger:#ef4444;
+  --cyan:#06b6d4;--purple:#8b5cf6;
+}
+.dark{
+  --bg:#0f172a;--bg2:#1e293b;--bg3:#0f172a;
+  --text:#e2e8f0;--text2:#94a3b8;--text3:#64748b;
+  --border:#334155;
+}
+body{font-family:'Inter',sans-serif;background:var(--bg);color:var(--text);transition:background .3s,color .3s;line-height:1.6}
+a{color:var(--primary);text-decoration:none}
+.font-mono{font-family:'JetBrains Mono',monospace}
+/* Layout */
+.max-w{max-width:1200px;margin:0 auto;padding:0 16px}
+@media(min-width:640px){.max-w{padding:0 24px}}
+@media(min-width:1024px){.max-w{padding:0 32px}}
+/* Gradient */
+.grad{background:linear-gradient(135deg,#6366f1,#06b6d4);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.grad-bg{background:linear-gradient(135deg,#6366f1,#06b6d4)}
+/* Nav */
+nav{position:fixed;top:0;left:0;right:0;z-index:100;backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);background:rgba(248,250,252,0.85);border-bottom:1px solid var(--border);transition:background .3s}
+.dark nav{background:rgba(15,23,42,0.85)}
+.nav-inner{display:flex;align-items:center;justify-content:space-between;height:64px;gap:12px}
+.logo{display:flex;align-items:center;gap:10px;font-weight:700;font-size:18px}
+.logo-icon{width:36px;height:36px;border-radius:10px;background:linear-gradient(135deg,#6366f1,#06b6d4);display:flex;align-items:center;justify-content:center;color:#fff;font-weight:800;font-size:14px;flex-shrink:0}
+.nav-right{display:flex;align-items:center;gap:8px}
+.search-wrap{position:relative;display:none}
+@media(min-width:640px){.search-wrap{display:block}}
+.search-input{width:260px;padding:8px 16px 8px 38px;border-radius:12px;border:1px solid var(--border);background:var(--bg3);color:var(--text);font-size:13px;font-family:'JetBrains Mono',monospace;outline:none;transition:all .2s}
+.search-input:focus{border-color:var(--primary);width:300px}
+.search-icon{position:absolute;left:12px;top:50%;transform:translateY(-50%);color:var(--text3);width:16px;height:16px}
+.dark-btn{padding:8px;border-radius:10px;border:1px solid var(--border);background:var(--bg3);color:var(--text2);cursor:pointer;transition:all .2s;display:flex;align-items:center;justify-content:center}
+.dark-btn:hover{border-color:var(--primary);color:var(--primary)}
+/* Progress bar */
+#progress{position:fixed;top:0;left:0;height:3px;background:linear-gradient(90deg,#6366f1,#06b6d4);z-index:200;transition:width .1s;width:0}
+/* Hero */
+.hero{padding:100px 0 48px;text-align:center}
+.hero-badge{display:inline-flex;align-items:center;gap:8px;padding:6px 16px;border-radius:999px;border:1px solid rgba(99,102,241,.3);background:rgba(99,102,241,.08);color:#6366f1;font-size:13px;font-weight:500;margin-bottom:24px}
+.pulse{width:8px;height:8px;border-radius:50%;background:#10b981;animation:pulse 2s infinite}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.4}}
+h1{font-size:clamp(32px,6vw,60px);font-weight:700;line-height:1.15;margin-bottom:20px}
+.hero-sub{font-size:clamp(15px,2vw,18px);color:var(--text2);max-width:600px;margin:0 auto 32px}
+.stats-row{display:flex;flex-wrap:wrap;justify-content:center;gap:12px;margin-bottom:16px}
+.stat-pill{display:flex;align-items:center;gap:8px;padding:10px 20px;border-radius:14px;background:var(--bg2);border:1px solid var(--border);font-size:14px}
+.stat-num{font-size:22px;font-weight:700;background:linear-gradient(135deg,#6366f1,#06b6d4);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+/* Roadmap */
+section{padding:40px 0}
+.sec-title{font-size:22px;font-weight:700;margin-bottom:20px;display:flex;align-items:center;gap:10px}
+.grid-4{display:grid;grid-template-columns:1fr;gap:14px}
+@media(min-width:480px){.grid-4{grid-template-columns:1fr 1fr}}
+@media(min-width:900px){.grid-4{grid-template-columns:repeat(4,1fr)}}
+.grid-3{display:grid;grid-template-columns:1fr;gap:14px}
+@media(min-width:480px){.grid-3{grid-template-columns:1fr 1fr}}
+@media(min-width:900px){.grid-3{grid-template-columns:repeat(3,1fr)}}
+.grid-4col{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media(min-width:640px){.grid-4col{grid-template-columns:repeat(4,1fr)}}
+.card{background:var(--bg2);border:1px solid var(--border);border-radius:16px;padding:18px;transition:transform .2s,box-shadow .2s}
+.card:hover{transform:translateY(-2px);box-shadow:0 12px 32px rgba(0,0,0,.1)}
+.phase-num{width:32px;height:32px;border-radius:8px;display:flex;align-items:center;justify-content:center;color:#fff;font-weight:700;font-size:13px;margin-bottom:10px}
+.phase-title{font-weight:600;font-size:14px;margin-bottom:8px}
+.phase-skill{font-size:12px;color:var(--text2);padding:2px 0;display:flex;align-items:center;gap:6px}
+.phase-skill::before{content:'';width:5px;height:5px;border-radius:50%;background:var(--primary);flex-shrink:0}
+/* Filters */
+.filters{display:flex;flex-wrap:wrap;gap:8px;padding:20px 0}
+.filter-btn{padding:7px 16px;border-radius:20px;border:1px solid var(--border);background:var(--bg2);color:var(--text2);font-size:12px;font-weight:500;cursor:pointer;transition:all .2s;display:flex;align-items:center;gap:6px}
+.filter-btn:hover{border-color:var(--primary);color:var(--primary)}
+.filter-btn.active{background:var(--primary);color:#fff;border-color:var(--primary)}
+.filter-count{font-size:10px;padding:1px 6px;border-radius:8px;background:rgba(255,255,255,.2)}
+.filter-btn:not(.active) .filter-count{background:var(--bg3)}
+/* Search banner */
+.search-banner{padding:10px 16px;border-radius:12px;border:1px solid rgba(99,102,241,.3);background:rgba(99,102,241,.06);color:var(--primary);font-size:13px;display:none;justify-content:space-between;align-items:center;margin-bottom:16px}
+.search-banner.visible{display:flex}
+.clear-btn{font-size:12px;text-decoration:underline;cursor:pointer;color:var(--primary);background:none;border:none}
+/* Skill Group */
+.skill-group{margin-bottom:32px}
+.skill-header{display:flex;align-items:center;gap:12px;margin-bottom:14px}
+.skill-icon-large{font-size:24px}
+.skill-name{font-size:18px;font-weight:700}
+.skill-count{font-size:12px;color:var(--text3)}
+.divider{flex:1;height:1px;background:var(--border);border-radius:999px}
+/* Q&A Items */
+.qa-list{display:flex;flex-direction:column;gap:8px}
+.qa-item{background:var(--bg2);border:1px solid var(--border);border-radius:14px;overflow:hidden;transition:border-color .2s}
+.qa-item:hover{border-color:rgba(99,102,241,.4)}
+.qa-q{width:100%;text-align:left;padding:14px 18px;display:flex;align-items:flex-start;gap:12px;cursor:pointer;background:none;border:none;color:var(--text);font-family:'Inter',sans-serif;font-size:14px}
+.qa-num{font-family:'JetBrains Mono',monospace;font-size:11px;font-weight:700;padding:3px 8px;border-radius:7px;background:rgba(99,102,241,.1);color:var(--primary);flex-shrink:0;margin-top:1px}
+.qa-text{flex:1;font-weight:500;line-height:1.5;text-align:left}
+.qa-arrow{width:18px;height:18px;flex-shrink:0;color:var(--text3);transition:transform .25s;margin-top:2px}
+.qa-item.open .qa-arrow{transform:rotate(180deg)}
+.qa-answer{display:none;padding:0 18px 16px;padding-left:58px}
+.qa-item.open .qa-answer{display:block}
+.qa-divider{height:1px;background:var(--border);margin-bottom:14px}
+.qa-text-content{font-size:13px;color:var(--text2);line-height:1.75}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.tag{font-size:11px;padding:2px 9px;border-radius:999px;background:var(--bg3);color:var(--text3);border:1px solid var(--border)}
+mark{background:rgba(99,102,241,.2);border-radius:3px;padding:0 2px;color:inherit}
+/* No results */
+.no-results{text-align:center;padding:64px 0}
+.no-results-icon{font-size:48px;margin-bottom:16px}
+/* Tips */
+.tip-card{background:var(--bg2);border:1px solid var(--border);border-radius:16px;padding:20px}
+.tip-icon{font-size:24px;margin-bottom:10px}
+.tip-title{font-weight:600;font-size:14px;margin-bottom:6px}
+.tip-desc{font-size:13px;color:var(--text2);line-height:1.65}
+/* Resources */
+.res-card{background:var(--bg2);border:1px solid var(--border);border-radius:14px;padding:14px 16px;display:flex;align-items:center;gap:12px;transition:all .2s;text-decoration:none;color:var(--text)}
+.res-card:hover{border-color:var(--primary);transform:translateY(-2px)}
+.res-icon{font-size:20px;flex-shrink:0}
+.res-name{font-weight:500;font-size:13px}
+.res-desc{font-size:11px;color:var(--text3)}
+.res-arrow{margin-left:auto;color:var(--text3);flex-shrink:0}
+/* Footer */
+footer{border-top:1px solid var(--border);padding:32px 0;text-align:center;color:var(--text2);font-size:14px}
+.footer-logo{font-size:18px;font-weight:700;margin-bottom:6px}
+.footer-meta{font-size:12px;color:var(--text3);margin-top:8px;display:flex;justify-content:center;gap:12px}
+/* Back to top */
+#back-top{position:fixed;bottom:24px;right:24px;width:44px;height:44px;border-radius:50%;background:var(--primary);color:#fff;border:none;cursor:pointer;display:none;align-items:center;justify-content:center;z-index:50;box-shadow:0 4px 16px rgba(99,102,241,.4);transition:opacity .2s}
+#back-top.visible{display:flex}
+#back-top:hover{background:var(--primary2)}
+/* Mobile search bar */
+.mobile-search{display:none;padding:0 0 12px}
+.mobile-search.visible{display:block}
+@media(min-width:640px){.mobile-search{display:none!important}}
+.mobile-search input{width:100%;padding:9px 16px;border-radius:12px;border:1px solid var(--border);background:var(--bg3);color:var(--text);font-size:13px;font-family:'JetBrains Mono',monospace;outline:none}
+/* Animations */
+@keyframes fadeUp{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
+.fade-up{animation:fadeUp .4s ease forwards}
+.hidden-group{display:none}
+</style>
+</head>
+<body>
+
+<div id="progress"></div>
+
+<!-- NAV -->
+<nav>
+  <div class="max-w">
+    <div class="nav-inner">
+      <div class="logo">
+        <div class="logo-icon">DA</div>
+        <span class="grad" style="display:none" id="logo-text">DA Learning Hub</span>
+        <span class="grad" style="display:block">DA Hub</span>
+      </div>
+      <div class="nav-right">
+        <div class="search-wrap">
+          <svg class="search-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
+          <input class="search-input" type="text" id="search-desktop" placeholder="Search questions..." oninput="doSearch(this.value)">
+        </div>
+        <button class="dark-btn" onclick="toggleDark()" id="dark-btn" title="Toggle dark mode">
+          <svg id="moon-icon" width="18" height="18" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"/></svg>
+          <svg id="sun-icon" width="18" height="18" fill="none" stroke="currentColor" viewBox="0 0 24 24" style="display:none"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"/></svg>
+        </button>
+        <button class="dark-btn" onclick="toggleMobileSearch()" style="display:flex" id="mob-search-btn">
+          <svg width="18" height="18" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
+        </button>
+      </div>
+    </div>
+    <div class="mobile-search" id="mobile-search">
+      <input type="text" id="search-mobile" placeholder="Search questions..." oninput="doSearch(this.value)">
+    </div>
+  </div>
+</nav>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="max-w">
+    <div class="hero-badge">
+      <span class="pulse"></span>
+      Complete Data Analyst Interview Preparation
+    </div>
+    <h1>Master <span class="grad">Data Analytics</span><br>Interview Skills</h1>
+    <p class="hero-sub">500+ interview questions with full answers across SQL, Python, Power BI, Excel, Statistics and more. Built from a real learning journey.</p>
+    <div class="stats-row">
+      <div class="stat-pill"><span class="stat-num">500+</span><span style="color:var(--text2)">Questions</span></div>
+      <div class="stat-pill"><span class="stat-num">9</span><span style="color:var(--text2)">Skills</span></div>
+      <div class="stat-pill"><span class="stat-num">4</span><span style="color:var(--text2)">Internships</span></div>
+      <div class="stat-pill"><span class="stat-num">Free</span><span style="color:var(--text2)">Forever</span></div>
+    </div>
+  </div>
+</div>
+
+<!-- ROADMAP -->
+<section>
+  <div class="max-w">
+    <div class="sec-title">📍 Learning Roadmap</div>
+    <div class="grid-4" id="roadmap-grid"></div>
+  </div>
+</section>
+
+<!-- FILTERS -->
+<div class="max-w">
+  <div class="filters" id="filters"></div>
+  <div class="search-banner" id="search-banner">
+    <span id="search-count-text"></span>
+    <button class="clear-btn" onclick="clearSearch()">Clear search</button>
+  </div>
+</div>
+
+<!-- Q&A -->
+<section>
+  <div class="max-w">
+    <div id="qa-container"></div>
+    <div class="no-results" id="no-results" style="display:none">
+      <div class="no-results-icon">🔍</div>
+      <h3 style="font-size:18px;font-weight:600;margin-bottom:8px">No results found</h3>
+      <p style="color:var(--text2);font-size:14px" id="no-results-text"></p>
+    </div>
+  </div>
+</section>
+
+<!-- TIPS -->
+<section>
+  <div class="max-w">
+    <div class="sec-title">💡 Interview Strategy</div>
+    <div class="grid-3" id="tips-grid"></div>
+  </div>
+</section>
+
+<!-- RESOURCES -->
+<section>
+  <div class="max-w">
+    <div class="sec-title">🔗 Free Resources</div>
+    <div class="grid-4col" id="resources-grid"></div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="max-w">
+    <div class="footer-logo grad">DA Learning Hub</div>
+    <p>Built for Naveen's Data Analyst journey. Free forever. Keep learning. 🚀</p>
+    <div class="footer-meta">
+      <span>500+ Questions</span><span>•</span><span>9 Skills</span><span>•</span><span>GitHub Pages Ready</span>
+    </div>
+  </div>
+</footer>
+
+<button id="back-top" onclick="window.scrollTo({top:0,behavior:'smooth'})">
+  <svg width="18" height="18" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 10l7-7m0 0l7 7m-7-7v18"/></svg>
+</button>
+
+<script>
+// ============================================================
+// DATA
+// ============================================================
+const ROADMAP = [
+  {num:'1',title:'Foundations',color:'#6366f1',skills:['Python Basics','SQL Basics','Excel','DSA & OOP']},
+  {num:'2',title:'Data Analysis',color:'#06b6d4',skills:['Pandas & EDA','Statistics','Visualization','Power BI']},
+  {num:'3',title:'Machine Learning',color:'#8b5cf6',skills:['Scikit-learn','Regression','Classification','Feature Engineering']},
+  {num:'4',title:'Career Ready',color:'#10b981',skills:['GitHub Portfolio','Interview Prep','Case Studies','Behavioral Q&A']}
+];
+
+const SKILLS = [
+  {id:'sql',name:'SQL',icon:'🗃️'},
+  {id:'python',name:'Python & Pandas',icon:'🐍'},
+  {id:'powerbi',name:'Power BI',icon:'📊'},
+  {id:'excel',name:'Excel',icon:'📋'},
+  {id:'stats',name:'Statistics',icon:'📐'},
+  {id:'cleaning',name:'Data Cleaning',icon:'🧹'},
+  {id:'viz',name:'Visualization',icon:'📈'},
+  {id:'general',name:'DA Concepts',icon:'💡'},
+  {id:'behavioral',name:'Behavioral',icon:'🎯'}
+];
+
+const TIPS = [
+  {icon:'🧠',title:'Think Out Loud',desc:'In SQL rounds, always narrate your approach. Interviewers care about your thinking process, not just the answer. Say "First I need to filter, then group, then rank."'},
+  {icon:'📊',title:'Quantify Everything',desc:'When describing internship work, always add numbers. "I cleaned a dataset" → "I cleaned a 50,000-row dataset reducing null rate from 18% to 2%."'},
+  {icon:'🎯',title:'STAR Method',desc:'Situation, Task, Action, Result. Every behavioral answer should end with a measurable outcome. "The dashboard reduced reporting time by 40%."'},
+  {icon:'🔍',title:'Case Study Framework',desc:'Clarify the problem → Form hypotheses → Identify data needed → Outline analysis → Give recommendation. Structure beats brilliance.'},
+  {icon:'💼',title:'Portfolio First',desc:'A live Power BI dashboard link on your resume is worth more than 10 bullet points. Publish to Power BI Service and add the link. Recruiters click it.'},
+  {icon:'🔄',title:'Practice Daily',desc:'Solve 5 LeetCode SQL problems every day for 2 weeks. The gap between knowing SQL and passing a SQL round is only practice under time pressure.'}
+];
+
+const RESOURCES = [
+  {name:'SQLZoo',desc:'SQL practice',icon:'🗃️',url:'https://sqlzoo.net'},
+  {name:'LeetCode SQL',desc:'Interview questions',icon:'💻',url:'https://leetcode.com/problemset/database/'},
+  {name:'Kaggle Learn',desc:'Python & Pandas',icon:'🐍',url:'https://kaggle.com/learn'},
+  {name:'sqliteonline',desc:'Practice SQL online',icon:'⚡',url:'https://sqliteonline.com'},
+  {name:'StatQuest',desc:'Statistics videos',icon:'📐',url:'https://youtube.com/@statquest'},
+  {name:'Microsoft Learn',desc:'Power BI training',icon:'📊',url:'https://learn.microsoft.com/power-bi'},
+  {name:'Real Python',desc:'Python tutorials',icon:'🐍',url:'https://realpython.com'},
+  {name:'Data-to-Viz',desc:'Chart selection guide',icon:'📈',url:'https://data-to-viz.com'}
+];
+
+// ============================================================
+// ALL Q&A DATA
+// ============================================================
+const ALL_QA = [];
+function add(skill,num,q,a,tags){ALL_QA.push({skill,num,q,a,tags,id:ALL_QA.length})}
+
+// SQL — 30 questions
+add('sql',1,'What is SQL and why is it important for a data analyst?','SQL stands for Structured Query Language — the standard language to communicate with relational databases. As a data analyst, SQL is the most fundamental tool because almost all business data is stored in databases. I use SQL daily to extract, filter, aggregate, and join data before any analysis or visualization.',['sql','basics']);
+add('sql',2,'What is the difference between WHERE and HAVING?','WHERE filters individual rows before grouping. HAVING filters groups after GROUP BY. You cannot use aggregate functions (SUM, COUNT) in WHERE because aggregation has not happened yet. Example: GROUP BY category HAVING SUM(sales) > 10000. Using WHERE SUM(sales) > 10000 throws an error.',['sql','where','having','group by']);
+add('sql',3,'What are the different types of JOINs in SQL?','INNER JOIN — only matching rows from both tables. LEFT JOIN — all rows from left, matching from right (NULLs if no match). RIGHT JOIN — all rows from right. FULL OUTER JOIN — all rows from both with NULLs where no match. CROSS JOIN — Cartesian product. I use INNER and LEFT JOIN most frequently.',['sql','joins','inner','left','right']);
+add('sql',4,'What is a subquery and when do you use one?','A subquery is a query nested inside another query. Use when you need an intermediate result: SELECT * FROM orders WHERE amount > (SELECT AVG(amount) FROM orders). The inner query runs first, the outer query uses its result. Prefer CTEs over subqueries for multi-step logic.',['sql','subquery','nested query']);
+add('sql',5,'What is a CTE and how is it different from a subquery?','A CTE (Common Table Expression) is a named temporary result defined with WITH. It exists for the duration of one query. CTEs are more readable — each step has a descriptive name. A CTE can be referenced multiple times in one query; a subquery must be repeated. Always prefer CTEs for complex multi-step queries.',['sql','cte','with clause']);
+add('sql',6,'What are window functions? Give examples.','Window functions compute values across related rows without collapsing them like GROUP BY. ROW_NUMBER() for unique sequential ranks. RANK() and DENSE_RANK() for ranking with ties. SUM() OVER() for running totals. AVG() OVER(PARTITION BY) for group averages per row. LAG() for previous row value. LEAD() for next row.',['sql','window functions','rank','lag','lead']);
+add('sql',7,'What is the difference between RANK, DENSE_RANK, and ROW_NUMBER?','ROW_NUMBER — always unique sequential numbers, no ties (1,2,3). RANK — same number for ties, skips next (1,1,3). DENSE_RANK — same number for ties, no skips (1,1,2). Use ROW_NUMBER for top-N per group. Use DENSE_RANK for business ranking without gaps.',['sql','rank','dense_rank','row_number']);
+add('sql',8,'How do you find duplicate records in SQL?','SELECT column, COUNT(*) FROM table GROUP BY column HAVING COUNT(*) > 1. To see full duplicate rows, use this as a CTE and join back to the original table. To remove duplicates keeping one: use ROW_NUMBER() OVER(PARTITION BY key ORDER BY date DESC) in a CTE, delete rows where rn > 1.',['sql','duplicates','data quality']);
+add('sql',9,'What is the SQL execution order?','FROM → JOIN → WHERE → GROUP BY → HAVING → SELECT → DISTINCT → ORDER BY → LIMIT. This explains why you cannot use a SELECT alias in WHERE — WHERE runs before SELECT so the alias does not exist yet.',['sql','execution order','fundamentals']);
+add('sql',10,'How do you find the top N per group in SQL?','WITH ranked AS (SELECT *, ROW_NUMBER() OVER (PARTITION BY category ORDER BY sales DESC) AS rn FROM orders) SELECT * FROM ranked WHERE rn <= 3. This returns top 3 rows per category. The CTE is required because WHERE cannot reference window function results directly.',['sql','top-n','partition by','interview pattern']);
+add('sql',11,'What is COALESCE and when do you use it?','COALESCE(value1, value2, ...) returns the first non-NULL value. COALESCE(discount, 0) replaces NULL discount with 0. COALESCE(first_name + " " + last_name, first_name, "Unknown") builds a name safely. Use it constantly for replacing NULLs with sensible defaults in reports.',['sql','coalesce','null handling']);
+add('sql',12,'What is CASE WHEN and how does it work?','CASE WHEN is SQL\'s conditional expression. CASE WHEN amount >= 10000 THEN "Premium" WHEN amount >= 5000 THEN "High" WHEN amount >= 1000 THEN "Medium" ELSE "Low" END AS tier. Use for classification, conditional aggregation (SUMIF equivalent), and pivoting.',['sql','case when','conditional','classification']);
+add('sql',13,'What is the difference between UNION and UNION ALL?','UNION removes duplicate rows from combined result. UNION ALL keeps all rows including duplicates and is faster. Use UNION ALL when combining same-structure data from different time periods (monthly files). Use UNION when you explicitly need deduplication.',['sql','union','union all']);
+add('sql',14,'How do you calculate a running total in SQL?','SELECT order_date, amount, SUM(amount) OVER (ORDER BY order_date) AS running_total FROM orders. To reset per category: SUM(amount) OVER (PARTITION BY category ORDER BY order_date). The ORDER BY inside OVER creates the cumulative effect.',['sql','running total','cumulative sum','window function']);
+add('sql',15,'How do you handle NULL values in SQL?','NULL is not zero or empty string. Use IS NULL / IS NOT NULL — never = NULL. COALESCE(col, default) replaces nulls. NULLIF(val, 0) converts zeros to NULL (prevents division by zero). COUNT(*) counts all rows; COUNT(column) skips NULLs — important difference for data quality.',['sql','null','is null','coalesce','nullif']);
+add('sql',16,'What is LAG() and how is it used for month-over-month?','LAG(col, offset, default) accesses a previous row\'s value. For MoM growth: WITH monthly AS (SELECT strftime("%Y-%m",date) AS month, SUM(amount) AS sales FROM orders GROUP BY month) SELECT month, sales, LAG(sales,1,0) OVER (ORDER BY month) AS prev, sales - LAG(sales,1,0) OVER (ORDER BY month) AS change FROM monthly.',['sql','lag','month-over-month','time series']);
+add('sql',17,'What is the difference between correlated and non-correlated subqueries?','Non-correlated: runs once independently. Correlated: references outer query column, runs once per outer row — slower. Example: WHERE amount > (SELECT AVG(amount) FROM orders WHERE category = o.category) is correlated. Rewrite as window function: AVG(amount) OVER (PARTITION BY category) for better performance.',['sql','correlated subquery','performance','window functions']);
+add('sql',18,'What is the percentage of total pattern in SQL?','Using subquery: ROUND(SUM(amount) * 100.0 / (SELECT SUM(amount) FROM orders), 2) AS pct. Using window function in a CTE: ROUND(amount * 100.0 / SUM(amount) OVER(), 2) AS pct_of_all. ROUND(amount * 100.0 / SUM(amount) OVER(PARTITION BY category), 2) AS pct_of_category.',['sql','percentage','analytics','window function']);
+add('sql',19,'What is a recursive CTE?','A recursive CTE references itself. Anchor member (base case) UNION ALL recursive member. Used for hierarchies (org charts, category trees) and generating sequences. WITH RECURSIVE dates AS (SELECT date("2024-01-01") AS d UNION ALL SELECT date(d,"+1 day") FROM dates WHERE d < "2024-12-31") generates all 2024 dates.',['sql','recursive cte','hierarchy','advanced sql']);
+add('sql',20,'How do you find customers who have never placed an order?','SELECT c.name FROM customers c LEFT JOIN orders o ON c.id = o.customer_id WHERE o.order_id IS NULL. The LEFT JOIN brings all customers; those without orders have NULL in order columns. Filtering for NULL isolates non-matching records. Very common interview pattern.',['sql','left join','anti join','interview']);
+add('sql',21,'What is NULLIF and when is it useful?','NULLIF(value, compare) returns NULL if value equals compare, otherwise returns value. Most common use: preventing division by zero. DIVIDE(profit, NULLIF(sales, 0)) returns NULL instead of error when sales is 0. Also used to convert sentinel values like -1 or 0 back to NULL for proper aggregate calculations.',['sql','nullif','division by zero','null handling']);
+add('sql',22,'What is an index and why does it matter?','An index is a data structure allowing faster row retrieval — like a book index. Without one, the database does a full table scan. With one on the searched column, it jumps directly. Indexes speed reads but slow writes and consume storage. Always ensure JOIN and WHERE columns are indexed on large tables.',['sql','index','performance','optimization']);
+add('sql',23,'What is the difference between a view and a materialized view?','A view is a stored SELECT query that re-executes every time it is queried — no performance benefit. A materialized view stores the result physically and is queried like a table — very fast. Materialized views must be refreshed to reflect new data. Used in data warehouses for pre-aggregated summary tables.',['sql','view','materialized view','performance']);
+add('sql',24,'How do you pivot data in SQL?','Using CASE WHEN: SELECT SUM(CASE WHEN category="Electronics" THEN amount END) AS Electronics, SUM(CASE WHEN category="Clothing" THEN amount END) AS Clothing FROM orders. SQL Server supports PIVOT operator natively. This converts row values into column headers — a common reporting pattern.',['sql','pivot','case when','reporting']);
+add('sql',25,'What is GROUP BY with ROLLUP?','GROUP BY category, city WITH ROLLUP generates subtotals and grand totals automatically. It produces a row for each category-city combination, a subtotal per category, and a grand total row. NULL in the grouping column indicates the subtotal/total row. Useful for hierarchical summary reports without writing multiple UNION queries.',['sql','rollup','group by','subtotals']);
+add('sql',26,'What is the difference between DELETE and TRUNCATE?','DELETE removes specific rows based on WHERE, is logged per row, and can be rolled back. Without WHERE it removes all rows but logs each deletion — slow on large tables. TRUNCATE removes all rows in one operation, is minimally logged, faster, but cannot be rolled back in most databases. Both keep the table structure.',['sql','delete','truncate','ddl']);
+add('sql',27,'What is a self join and give an example?','A self join joins a table with itself using different aliases. Classic example — employee hierarchy: SELECT e.name AS employee, m.name AS manager FROM employees e LEFT JOIN employees m ON e.manager_id = m.id. Both "e" and "m" reference the same table but represent different roles.',['sql','self join','hierarchy','aliases']);
+add('sql',28,'How do you use LEAD() for comparison with the next row?','LEAD(col, offset, default) accesses a future row. SELECT date, amount, LEAD(amount) OVER (ORDER BY date) AS next_amount, amount - LEAD(amount) OVER (ORDER BY date) AS drop FROM orders. Useful for flagging rows where the next period shows a significant drop — like detecting sudden sales declines.',['sql','lead','window function','time series']);
+add('sql',29,'What is EXISTS and how is it different from IN?','EXISTS returns TRUE if the subquery returns any rows — stops at first match (faster for large sets). IN retrieves all values first then checks. NOT EXISTS handles NULLs correctly; NOT IN returns no results if the subquery contains any NULL. Prefer EXISTS for existence checks on large tables.',['sql','exists','in','subquery','performance']);
+add('sql',30,'How do you approach writing a complex SQL query from scratch?','Step 1 — identify the output (columns and granularity). Step 2 — identify which tables have the data. Step 3 — write FROM and JOINs. Step 4 — add WHERE filters. Step 5 — add GROUP BY and aggregations. Step 6 — add HAVING. Step 7 — add window functions in a CTE if needed. Step 8 — add ORDER BY and LIMIT. Build incrementally, verify row count at each step.',['sql','best practices','methodology','interview']);
+
+// Python & Pandas — 30 questions
+add('python',1,'What is Python and why is it used in data analysis?','Python is used in data analysis because of its ecosystem: Pandas for manipulation, NumPy for numerics, Matplotlib and Seaborn for visualization, Scikit-learn for ML. Scripts are reproducible, automatable, and scalable — the same code that cleans 1,000 rows works on 10 million rows.',['python','basics','ecosystem']);
+add('python',2,'What is a Pandas DataFrame and how is it different from a Series?','A Series is a 1D labeled array — like one column. A DataFrame is a 2D labeled table with rows and columns — like an Excel sheet or SQL table. Each DataFrame column is a Series. Every data analysis operation starts with loading raw data into a DataFrame.',['python','pandas','dataframe','series']);
+add('python',3,'What is the difference between loc and iloc?','loc is label-based: df.loc[0,"Sales"] uses column names, df.loc[0:4] includes both endpoints (5 rows). iloc is position-based: df.iloc[0,3] uses numeric positions, df.iloc[0:4] excludes endpoint (4 rows). Use loc in almost all cases — column names are more readable than position numbers.',['python','pandas','loc','iloc']);
+add('python',4,'How do you handle missing values in Pandas?','Detect: df.isnull().sum() counts nulls per column. Remove: df.dropna(subset=["Sales"]) drops rows where Sales is null. Fill: df["Sales"].fillna(0), df["City"].fillna("Unknown"), df["Sales"].fillna(df["Sales"].mean()). Forward fill: df.fillna(method="ffill"). Strategy depends on context — document every decision.',['python','pandas','missing values','fillna','dropna']);
+add('python',5,'What is GroupBy and how does it work in Pandas?','GroupBy splits data by one or more columns, applies an aggregation, and combines results. df.groupby("Category")["Sales"].sum() — total per category. Named aggregation: df.groupby("Category").agg(Total=("Sales","sum"), Avg=("Sales","mean"), Count=("Order_ID","count")).reset_index() — clean column names.',['python','pandas','groupby','aggregation']);
+add('python',6,'What is the difference between agg and transform in GroupBy?','agg collapses each group to one summary row. transform returns same shape as original — every row gets the group value. df.groupby("Category")["Sales"].transform("sum") adds category total to every row, enabling: df["Pct"] = df["Sales"] / df.groupby("Category")["Sales"].transform("sum") * 100.',['python','pandas','agg','transform','window']);
+add('python',7,'How do you merge two DataFrames in Pandas?','pd.merge(orders, customers, on="customer_id") inner join. pd.merge(orders, customers, on="customer_id", how="left") left join. Different key names: left_on="cust_id", right_on="id". Multiple keys: on=["City","Year"]. After merging, verify row count — increase indicates one-to-many duplicating rows.',['python','pandas','merge','join']);
+add('python',8,'What is the difference between apply and vectorized operations?','Vectorized: df["Revenue"] = df["Price"] * df["Qty"] — operates on entire column using C-level NumPy, extremely fast. apply() loops in Python — 10-100x slower. Use apply() only for complex multi-column logic that cannot be expressed vectorized. For strings: use .str methods. For conditionals: use np.where or np.select.',['python','pandas','apply','vectorization','performance']);
+add('python',9,'How do you remove duplicates in Pandas?','df.duplicated().sum() counts duplicates. df.drop_duplicates() removes all. df.drop_duplicates(subset=["Order_ID"]) by specific column. Before removing, inspect: df[df.duplicated(subset=["Order_ID"], keep=False)] shows all involved rows. Verify row count decreased by expected amount.',['python','pandas','duplicates','data cleaning']);
+add('python',10,'How do you create new columns in Pandas?','Direct math: df["Revenue"] = df["Price"] * df["Qty"]. Conditional: df["Tier"] = np.where(df["Sales"]>5000,"High","Low"). Multiple conditions: np.select(conditions, choices, default="Low"). Date parts: df["Year"] = df["Date"].dt.year. String: df["Clean"] = df["City"].str.strip().str.title().',['python','pandas','new columns','feature engineering']);
+add('python',11,'What is the .str accessor and .dt accessor?','The .str accessor provides vectorized string methods on object dtype: str.strip(), str.lower(), str.title(), str.contains(), str.replace(). The .dt accessor provides datetime methods on datetime64 dtype: dt.year, dt.month, dt.day_name(), dt.strftime(). Both operate on all values simultaneously without loops.',['python','pandas','str accessor','dt accessor']);
+add('python',12,'How do you work with dates in Pandas?','Convert: pd.to_datetime(df["Date"]) or parse_dates=["Date"] in read_csv. Then use .dt: df["Year"]=df["Date"].dt.year, df["Month"]=df["Date"].dt.month, df["Month_Name"]=df["Date"].dt.strftime("%B"). Date diff: (pd.Timestamp.today()-df["Date"]).dt.days. Resample: df.resample("M",on="Date")["Sales"].sum().',['python','pandas','datetime','dates']);
+add('python',13,'How do you detect and handle outliers in Python?','IQR method: Q1=df["Sales"].quantile(.25); Q3=df["Sales"].quantile(.75); IQR=Q3-Q1; lower=Q1-1.5*IQR; upper=Q3+1.5*IQR. Detect: df[(df["Sales"]<lower)|(df["Sales"]>upper)]. Handle options: remove, cap with clip(lower,upper), or flag with boolean column. Always investigate before removing.',['python','pandas','outliers','IQR']);
+add('python',14,'What is value_counts() and when is it useful?','df["Category"].value_counts() returns count of each unique value sorted by frequency. value_counts(normalize=True) gives proportions. value_counts(dropna=False) includes NaN. Run on every categorical column during EDA to check for unexpected values, typos, and imbalanced distributions.',['python','pandas','value_counts','eda']);
+add('python',15,'What is pivot_table and melt in Pandas?','df.pivot_table(index="Region", columns="Category", values="Sales", aggfunc="sum") creates pivot table. pd.melt(df, id_vars=["Region"], value_vars=["Jan","Feb","Mar"], var_name="Month", value_name="Sales") converts wide to long. Long format preferred for analysis; wide format common in Excel reports.',['python','pandas','pivot_table','melt','reshape']);
+add('python',16,'What is method chaining and why is it useful?','Linking operations with dot notation: df.dropna().rename(columns={"old":"new"}).sort_values("Sales",ascending=False).head(10). Benefits: no intermediate variables cluttering namespace, readable top-to-bottom pipeline. Use parentheses for multi-line chains. Debug by splitting at failing step.',['python','pandas','method chaining','pipeline']);
+add('python',17,'How do you calculate year-over-year growth in Pandas?','yearly = df.groupby("Year")["Sales"].sum().reset_index(). yearly["Prev"] = yearly["Sales"].shift(1). yearly["YoY_Pct"] = (yearly["Sales"] - yearly["Prev"]) / yearly["Prev"] * 100. For monthly YoY: shift(12) aligns same month from previous year.',['python','pandas','yoy','time series','growth']);
+add('python',18,'What is the copy() method and why is it important?','A view references the original DataFrame — modifying it may modify the original. A copy is independent. Always call .copy() when creating a subset you plan to modify: clean_df = df[df["Sales"]>0].copy(). Prevents SettingWithCopyWarning and unexpected side effects.',['python','pandas','copy','view','warning']);
+add('python',19,'How do you export a DataFrame?','df.to_csv("output.csv", index=False) — index=False prevents writing row index as extra column. df.to_excel("output.xlsx", index=False). df.to_parquet("output.parquet") — preserves dtypes, compresses well, reads faster than CSV for large data. df.to_sql("table", engine, if_exists="append", index=False) for databases.',['python','pandas','export','csv','parquet']);
+add('python',20,'What is EDA and what steps do you follow?','1) Load and inspect: shape, head(), dtypes. 2) Data quality: isnull().sum(), duplicated().sum(), describe(). 3) Univariate: value_counts() for categorical, histograms for numerical. 4) Bivariate: scatter plots, correlation matrix. 5) Outlier detection: boxplots, IQR. 6) Hypothesis formation. EDA is not about answering business questions yet — it is about understanding what the data can tell you.',['python','eda','exploratory data analysis','process']);
+add('python',21,'What is a lambda function and when do you use it in Pandas?','A lambda is a one-line anonymous function. In Pandas: df["Category"].apply(lambda x: x.upper()) or sorted(products, key=lambda p: p["price"]). Use for simple one-place transformations. For anything more complex, define a named function for readability and testability.',['python','lambda','apply','functions']);
+add('python',22,'What is exception handling in Python?','try/except/else/finally. try: code that might fail. except ValueError: catch specific error. else: runs if no error. finally: always runs (cleanup). In data pipelines: wrap data loading in try/except for missing files, type conversion for malformed values. Always catch specific exceptions, never bare except.',['python','exception handling','try except','error handling']);
+add('python',23,'What is list comprehension and why is it preferred over loops?','[x*2 for x in numbers] — doubles each value. [x for x in numbers if x>0] — filters positives. {k:v for k,v in items} — dict comprehension. Preferred because faster (C-level implementation), more readable for simple transforms. For complex logic, use regular for loops.',['python','list comprehension','performance','basics']);
+add('python',24,'What is the difference between sort() and sorted()?','list.sort() sorts in place, returns None — original modified. sorted(iterable) returns new sorted list without modifying original. sorted() works on any iterable. Both accept key and reverse params. In Pandas: df.sort_values("Sales", ascending=False) for DataFrames. Use nlargest(10,"Sales") for top-N without sorting entire DataFrame.',['python','sort','sorted','performance']);
+add('python',25,'How do you read different file formats in Pandas?','CSV: pd.read_csv("file.csv", parse_dates=["Date"]). Excel: pd.read_excel("file.xlsx", sheet_name="Sheet1"). JSON: pd.read_json("file.json"). Parquet: pd.read_parquet("file.parquet"). SQL: pd.read_sql("SELECT * FROM table", connection). Always specify parse_dates for date columns to avoid strings.',['python','pandas','read_csv','read_excel','file formats']);
+add('python',26,'What is the difference between wide and long format data?','Wide: one column per variable/period — Product, Jan_Sales, Feb_Sales. Long: one row per observation — Product, Month, Sales. Analysis and visualization tools prefer long format. pd.melt() converts wide to long. df.pivot_table() converts long to wide. Excel reports use wide; Python and Power BI work best with long.',['python','pandas','wide format','long format','melt']);
+add('python',27,'How do you sample a DataFrame in Pandas?','df.sample(n=100) randomly samples 100 rows without replacement. df.sample(frac=0.1) samples 10% of rows. df.sample(n=100, random_state=42) sets seed for reproducibility. df.sample(n=100, replace=True) samples with replacement (bootstrapping). Use for exploring large datasets quickly.',['python','pandas','sample','random sampling']);
+add('python',28,'What is the difference between nunique() and unique()?','df["Category"].unique() returns array of all unique values — to see what values exist. df["Category"].nunique() returns count of unique values — to know how many. df.nunique() on DataFrame returns count per column. Use unique() to check for unexpected values and typos during EDA.',['python','pandas','nunique','unique','eda']);
+add('python',29,'How do you perform correlation analysis in Pandas?','df.corr() computes Pearson correlation matrix for all numeric columns. df["Sales"].corr(df["Profit"]) for two columns. Visualize: sns.heatmap(df.corr(), annot=True, cmap="coolwarm"). For non-linear: df.corr(method="spearman"). Remember: correlation measures linear association only. Correlation does not imply causation.',['python','pandas','correlation','statistics','heatmap']);
+add('python',30,'How do you structure a complete Pandas analysis project?','1-imports. 2-load_data(). 3-clean_data(). 4-add_features(). 5-analysis functions (one per business question). 6-visualization functions. 7-export(). 8-main() calling each in sequence. Modular structure = maintainable, testable, reusable with new data. Push to GitHub with clean README and screenshots.',['python','pandas','project structure','best practices','portfolio']);
+
+// Power BI — 20 questions
+add('powerbi',1,'What is Power BI and what are its main components?','Power BI Desktop — build reports (Power Query + data model + report canvas). Power BI Service — cloud platform for publishing and sharing at app.powerbi.com. Power BI Mobile — view reports on phones. As an analyst, I build in Desktop and publish to Service for stakeholder sharing.',['powerbi','basics','components']);
+add('powerbi',2,'What is DAX and why is it important?','DAX (Data Analysis Expressions) is the formula language for calculated columns, measures, and tables. Key functions: CALCULATE to modify filter context, SUM/AVERAGE/COUNTROWS for aggregations, TOTALYTD for time intelligence, SAMEPERIODLASTYEAR for YoY, RANKX for dynamic ranking, DIVIDE for safe division, ALL to ignore filters.',['powerbi','dax','measures']);
+add('powerbi',3,'What is the difference between a measure and a calculated column?','Calculated column — computed row by row at load time, stored in table, uses memory. Measure — computed dynamically at query time based on current filter context, not stored. Best practice: prefer measures for aggregations and KPIs. Use calculated columns only for row-level attributes used for filtering/grouping.',['powerbi','dax','measure','calculated column']);
+add('powerbi',4,'What is filter context in DAX?','Filter context is the set of filters applied when a DAX expression is evaluated — from slicers, page filters, visual filters, matrix rows/columns. The same measure returns different values depending on placement. CALCULATE is the function that modifies filter context — the most important DAX concept.',['powerbi','dax','filter context','calculate']);
+add('powerbi',5,'What is CALCULATE and give a practical example?','CALCULATE evaluates an expression in modified filter context. Electronics Revenue = CALCULATE([Total Sales], Sales[Category]="Electronics") — always shows Electronics revenue regardless of which category slicer is selected. Sales % of Total = DIVIDE([Total Sales], CALCULATE([Total Sales], ALL(Sales))) — ignores all filters for grand total.',['powerbi','dax','calculate','filter context']);
+add('powerbi',6,'What is a star schema and why is it important in Power BI?','One central fact table (transactions with foreign keys and measures) surrounded by dimension tables (descriptive attributes). Essential because DAX filter propagation flows from dimension to fact. Without star schema, time intelligence and cross-filter calculations produce wrong results. Power BI is designed around single-hop relationships.',['powerbi','star schema','data modeling']);
+add('powerbi',7,'What time intelligence functions have you used?','TOTALYTD, TOTALQTD, TOTALMTD. SAMEPERIODLASTYEAR for YoY. PREVIOUSMONTH and PREVIOUSQUARTER for period shifting. DATEADD for flexible shifting. Requirements: dedicated Date table marked as date table, continuous date range, active relationship to fact table\'s date column.',['powerbi','dax','time intelligence','ytd','yoy']);
+add('powerbi',8,'What is Power Query in Power BI?','Data transformation engine. Every step is recorded as Applied Step — replays automatically on refresh. Use for: fix types, remove duplicates, trim text, rename columns, add custom columns, unpivot wide data, merge queries (JOIN equivalent), append queries (UNION ALL equivalent). Cleaning in Power Query means model always receives clean data.',['powerbi','power query','data cleaning','etl']);
+add('powerbi',9,'What is the difference between Import mode and DirectQuery?','Import — data loaded into in-memory VertiPaq engine, very fast, but only as fresh as last refresh. DirectQuery — every visual sends live query to source, always current but performance depends on source. Prefer Import mode for analytical reports where daily/hourly refresh is acceptable.',['powerbi','import mode','directquery','performance']);
+add('powerbi',10,'What is RANKX and how do you use it?','RANKX(ALL(Sales[Category]), [Total Sales], , DESC, DENSE) — ranks each category by total sales with highest = rank 1. ALL() ranks against all categories ignoring current filter. DENSE = no gaps for ties. Recalculates dynamically when filters change — far more powerful than static SQL ranking.',['powerbi','dax','rankx','ranking']);
+add('powerbi',11,'What is the difference between ALL, ALLEXCEPT, and ALLSELECTED?','ALL — removes all filters from table or column. ALLEXCEPT — removes all filters except specified columns. ALLSELECTED — removes filters from inside the visual but keeps external slicer filters — for % of visible total. Most common use: ALL in Sales % of Total = DIVIDE([Total Sales], CALCULATE([Total Sales], ALL(Sales))).',['powerbi','dax','all','allexcept','allselected']);
+add('powerbi',12,'How do you create YoY growth in Power BI?','Last Year Sales = CALCULATE([Total Sales], SAMEPERIODLASTYEAR("Date Table"[Date])). YoY Growth % = DIVIDE([Total Sales] - [Last Year Sales], [Last Year Sales], 0) * 100. Format as fixed decimal. Place in card or line chart by Year. Requires proper Date table with relationship.',['powerbi','dax','yoy','time intelligence']);
+add('powerbi',13,'What is row-level security (RLS)?','RLS restricts data at the row level based on the user. Define roles in Modeling tab with DAX filter: [Region] = USERNAME(). Assign users to roles in Power BI Service settings. Users only see rows matching their role filter. Essential for reports shared across multiple regions or business units.',['powerbi','rls','security','roles']);
+add('powerbi',14,'How do you optimize a slow Power BI report?','Use Performance Analyzer (View tab) to identify slow visuals. Reduce visuals per page. Avoid high-cardinality columns on axes. Prefer measures over calculated columns. Remove unnecessary relationships. Enable query folding in Power Query. In DAX: avoid SUMX when SUM works. Use VAR to avoid recalculating same expression multiple times.',['powerbi','performance','optimization','dax']);
+add('powerbi',15,'What is a Date table and why is it mandatory?','A Date table has one row per date with Year, Month, Quarter, Weekday columns. Required for all time intelligence functions (TOTALYTD, SAMEPERIODLASTYEAR). Create with: Date Table = CALENDARAUTO() then add columns with ADDCOLUMNS. Mark it as Date Table in Modeling tab. Connect to fact table on the date column.',['powerbi','date table','time intelligence','data modeling']);
+add('powerbi',16,'What is DIVIDE and why use it instead of division operator?','DIVIDE(numerator, denominator, alternate_result) safely handles division by zero — returns alternate_result (usually 0) instead of error. Using / directly causes errors when denominator is zero. Always use DIVIDE for any division in DAX measures to prevent report errors.',['powerbi','dax','divide','safe division']);
+add('powerbi',17,'What is SELECTEDVALUE in DAX?','SELECTEDVALUE(column, default) returns the single selected value if exactly one is selected, otherwise returns default. Used in dynamic titles: "Sales for " & SELECTEDVALUE(Sales[Region], "All Regions"). Returns "Sales for West" when West is selected in slicer. Also useful for parameter tables to control visuals dynamically.',['powerbi','dax','selectedvalue','dynamic']);
+add('powerbi',18,'What are slicers and how do they work with filter context?','Slicers are visual filters that users interact with. When a user selects "West" in a Region slicer, it adds Region="West" to the filter context for all visuals on the page. All measures recalculate within this modified context automatically. Syncing slicers across pages: View → Sync Slicers.',['powerbi','slicers','filter context','ux']);
+add('powerbi',19,'What is the relationship between tables in Power BI?','Relationships connect tables via common columns. One-to-many (*→1) is most common — many orders to one customer. Direction controls filter propagation — usually single direction from dimension to fact. Active relationships are used by default; inactive ones require USERELATIONSHIP() in CALCULATE. Avoid many-to-many when possible.',['powerbi','relationships','data modeling','many-to-many']);
+add('powerbi',20,'How do you publish and share a Power BI report?','Home → Publish → select a workspace (e.g., My Workspace). Open app.powerbi.com → your report is live. Share via Share button → enter email addresses. For broader sharing: create a Power BI App from the workspace. Schedule refresh: Dataset settings → Scheduled refresh (requires gateway for on-premises data).',['powerbi','publish','share','service']);
+
+// Excel — 20 questions
+add('excel',1,'What is the difference between VLOOKUP and INDEX-MATCH?','VLOOKUP: searches first column rightward only, breaks when columns are inserted (hardcoded position), requires lookup in column 1. INDEX-MATCH: looks any direction, references column by name (robust to insertions), lookup column can be anywhere. Syntax: =INDEX(return_col, MATCH(lookup_val, search_col, 0)). Always prefer INDEX-MATCH.',['excel','vlookup','index-match','lookup']);
+add('excel',2,'How do you use SUMIFS and COUNTIFS?','SUMIFS(sum_range, range1, criteria1, range2, criteria2) — sum with multiple conditions. COUNTIFS(range1, crit1, range2, crit2) — count with multiple conditions. Always use SUMIFS even for single conditions — argument order is more logical than SUMIF. AVERAGEIFS works identically.',['excel','sumifs','countifs','conditional formulas']);
+add('excel',3,'What are absolute and relative cell references?','Relative A1 — adjusts when copied down/across. Absolute $A$1 — never moves. Mixed $A1 — column locked, row free. A$1 — row locked, column free. Use absolute for fixed values like tax rates. Toggle with F4 key. Most formula errors come from incorrect reference types.',['excel','cell references','absolute','relative','F4']);
+add('excel',4,'How do you use Pivot Tables effectively?','Insert → PivotTable. Rows=grouping, Values=aggregation, Columns=cross-tab, Filters=top-level. Change aggregation: right-click Values → Value Field Settings. Add slicers: PivotTable Analyze → Slicer. Connect slicer to multiple pivots: right-click → Report Connections. Refresh: right-click → Refresh.',['excel','pivot table','groupby','slicers']);
+add('excel',5,'What is Power Query in Excel and when do you use it?','Data → Get Data. Records every cleaning step as Applied Step — replays on Refresh All. Use for: combining multiple CSV files from a folder, fixing types, trimming text, unpivoting wide Excel reports, removing duplicates. Replaces manual cleaning which is error-prone and unrepeatable.',['excel','power query','automation','etl']);
+add('excel',6,'What is XLOOKUP and how is it better than VLOOKUP?','XLOOKUP(lookup, search_array, return_array, if_not_found) searches any direction, returns from any column, handles missing values natively. =XLOOKUP(A2, Products[ID], Products[Price], 0) — returns 0 if not found without IFERROR wrapper. Simpler and more powerful but requires Excel 365 or 2021.',['excel','xlookup','modern excel','lookup']);
+add('excel',7,'What are IF, IFS, and SWITCH?','IF(cond, true, false) — one condition. IFS(cond1,val1, cond2,val2, TRUE,default) — multiple conditions, cleaner than nested IFs. SWITCH(value, match1,result1, match2,result2, default) — check one value against many options. Prefer IFS/SWITCH over deeply nested IF for readability.',['excel','if','ifs','switch','conditional']);
+add('excel',8,'What is IFERROR and when do you use it?','=IFERROR(VLOOKUP(A2,Table,2,0),"Not found") — returns "Not found" instead of #N/A. Catches any error: #N/A, #REF!, #DIV/0!, #VALUE!. Always wrap VLOOKUP and INDEX-MATCH in IFERROR. For division: =IFERROR(A2/B2,0) prevents #DIV/0! errors in reports.',['excel','iferror','error handling']);
+add('excel',9,'How do you use conditional formatting for analysis?','Highlight top 10%: Home → Conditional Formatting → Top/Bottom Rules. Color scales for heat maps. Data bars as in-cell bar charts. Formula-based: =A2>AVERAGE($A$2:$A$100) highlights above-average cells. Use to spot outliers and trends in large tables without creating separate charts.',['excel','conditional formatting','visualization']);
+add('excel',10,'What keyboard shortcuts do you use most in Excel?','Ctrl+T — convert to Table (auto-expands). Ctrl+Shift+L — toggle filters. Ctrl+End — jump to last data cell. Alt+= — AutoSum. F4 — toggle absolute/relative references. Ctrl+1 — Format Cells dialog. Ctrl+Arrow — jump to data edge. These shortcuts significantly multiply efficiency.',['excel','shortcuts','productivity']);
+add('excel',11,'What is a named range and why use it?','Name Manager (Formulas tab) assigns descriptive names to ranges. Instead of $B$1 write TaxRate. Formulas become: =Sales*TaxRate instead of =Sales*$B$1. If location changes, update the name once — all formulas update. Dynamic named ranges using OFFSET or Table references expand automatically.',['excel','named range','best practices']);
+add('excel',12,'How do you use data validation?','Data → Data Validation. Types: List (dropdown from a range), Whole Number (range), Date, Custom (formula-based). Use to restrict user input, build controlled forms, prevent invalid data entry. Source for List: =$D$2:$D$10 or a named range. Essential for shared templates.',['excel','data validation','input control']);
+add('excel',13,'What is a PivotChart and how is it different from a regular chart?','A PivotChart connects to a Pivot Table and updates automatically when pivot is refreshed or filtered. It responds to slicers. A regular chart links to a fixed data range and requires manual updates. Use PivotCharts for dynamic dashboards — create via PivotTable Analyze → PivotChart.',['excel','pivotchart','dashboard']);
+add('excel',14,'How do you unpivot data in Excel?','Power Query: select month columns → Transform → Unpivot Columns. Converts wide format (Jan,Feb,Mar as columns) to long format (Month column + Value column). Long format is required for Pivot Tables to analyze by month. The most common Excel report transformation task.',['excel','power query','unpivot','reshape']);
+add('excel',15,'What is the difference between SUMIF and SUMIFS?','SUMIF(range, criteria, sum_range) — one condition. Argument order: range first, sum_range last. SUMIFS(sum_range, range1, crit1, range2, crit2) — multiple conditions. Sum_range is first. Always use SUMIFS even for single conditions — argument order is more logical and extending to multiple conditions is easier.',['excel','sumif','sumifs','conditional']);
+add('excel',16,'How do you create a dynamic dashboard in Excel?','Use Pivot Tables as data sources for PivotCharts. Add Slicers connected to multiple Pivots via Report Connections. Use named ranges for KPI cells. Create a separate Dashboard sheet. Hide source data sheets. Protect workbook to prevent edits. Name cells clearly for self-documenting formulas.',['excel','dashboard','dynamic','slicers']);
+add('excel',17,'What is TEXT function and when is it useful?','=TEXT(A2,"MMMM") converts a date to "January". =TEXT(A2,"MMM-YYYY") gives "Jan-2024". =TEXT(1234567.89,"#,##0.00") formats as "1,234,567.89". Useful for creating display labels, combining dates with text in titles, and formatting numbers in concatenated strings where format cells does not apply.',['excel','text function','formatting','dates']);
+add('excel',18,'What is the OFFSET function?','=OFFSET(reference, rows, cols, height, width) returns a range offset from a starting cell. Used for dynamic named ranges that expand with data. =OFFSET(A1,0,0,COUNTA(A:A),1) creates a dynamic range expanding as rows are added. Also used with MATCH to build flexible lookups. More flexible than fixed ranges.',['excel','offset','dynamic ranges','advanced']);
+add('excel',19,'How do you use Find and Replace effectively in Excel?','Ctrl+H opens Find and Replace. Use * wildcard for any characters, ? for single character. Replace with nothing to delete. Options → Match entire cell contents for exact replacement. Find within formulas. Useful for bulk standardization — replacing "delhi" with "Delhi" across thousands of cells instantly.',['excel','find replace','data cleaning']);
+add('excel',20,'What is the difference between a Table and a normal range in Excel?','A Table (Ctrl+T) auto-expands when new rows or columns are added. Formulas reference by column name ([Sales]) not position ($B:$B) — self-documenting. Built-in filter dropdowns. Works automatically with Pivot Tables and SUMIFS. Normal ranges require manual updating. Always convert data to Tables for analytical work.',['excel','table','structured reference','best practices']);
+
+// Statistics — 15 questions
+add('stats',1,'What is the difference between mean, median, and mode?','Mean — arithmetic average, sensitive to outliers. Median — middle value when sorted, robust to outliers. Mode — most frequent value. For salary or sales data use median — a few extreme values skew the mean. In right-skewed distributions, median better represents typical value.',['statistics','mean','median','mode']);
+add('stats',2,'What is standard deviation and why does it matter?','Standard deviation measures spread around the mean. Low std = clustered near mean. High std = widely spread. Used to identify outliers (beyond 2-3 std from mean). Determines statistical significance in A/B testing. Similar means but different std values tell very different business stories about consistency.',['statistics','standard deviation','spread','outliers']);
+add('stats',3,'What is correlation and what are its limitations?','Measures linear relationship between two variables, -1 to +1. Critical limitation: correlation does not imply causation. Two variables can correlate due to a confounding variable. Ice cream sales and drowning deaths correlate — not because one causes the other but because both increase in summer.',['statistics','correlation','causation']);
+add('stats',4,'What is hypothesis testing?','Framework for decisions based on data. H0 (null hypothesis) assumes no effect. H1 states the effect being tested. Choose alpha (commonly 0.05). If p-value < alpha, reject H0 — result is statistically significant. The p-value is probability of observing the data if H0 were true — not the probability H0 is false.',['statistics','hypothesis testing','p-value']);
+add('stats',5,'What is A/B testing and how do you analyze results?','Split population randomly into control (A) and treatment (B). After sufficient runtime, compare the key metric. Run a two-sample t-test for statistical significance. Also check practical significance — a statistically significant 0.01% improvement may not be worth implementing. Ensure adequate sample sizes before starting.',['statistics','ab testing','experiment']);
+add('stats',6,'What is the difference between Type I and Type II errors?','Type I (false positive) — rejecting H0 when true. Probability = alpha. Type II (false negative) — failing to reject H0 when false. Probability = beta. Power = 1-beta. Cost depends on context: medical testing makes false negatives more serious. Fraud detection makes false positives more costly.',['statistics','type i error','type ii error','power']);
+add('stats',7,'What is a normal distribution and the empirical rule?','Symmetric bell-shaped distribution where mean = median = mode. Empirical rule: 68% within 1 std, 95% within 2 std, 99.7% within 3 std. Check normality with histograms, Q-Q plots, Shapiro-Wilk test. Non-normal data: use log transformation or non-parametric tests.',['statistics','normal distribution','empirical rule']);
+add('stats',8,'What are percentiles and quartiles?','A percentile is the value below which a given percentage of data falls. The 90th percentile means 90% of values are below it. Quartiles divide data into four equal parts: Q1 (25th), Q2 (50th/median), Q3 (75th). IQR = Q3-Q1, the middle 50% of data. Used for outlier detection and performance segmentation.',['statistics','percentiles','quartiles','IQR']);
+add('stats',9,'What is the difference between population and sample statistics?','Population parameters describe the entire group (mean = μ, std = σ). Sample statistics estimate population parameters (sample mean = x̄, sample std = s). We use sample std with n-1 in denominator (Bessel correction) for unbiased estimation. As sample size increases, sample statistics converge to population parameters.',['statistics','population','sample','inference']);
+add('stats',10,'What is linear regression and what does the R-squared value mean?','Linear regression models the relationship between a dependent variable and one or more independent variables. R-squared (R²) measures how much variance in the dependent variable is explained by the model — 0 to 1. R²=0.85 means 85% of variance is explained. Higher is not always better — check for overfitting.',['statistics','linear regression','r-squared','machine learning']);
+add('stats',11,'What is the Central Limit Theorem?','The distribution of sample means approaches a normal distribution as sample size increases, regardless of the original population distribution. This justifies using z-tests and t-tests on large samples even when the underlying data is not normally distributed. Foundation for most statistical inference.',['statistics','central limit theorem','CLT','sampling']);
+add('stats',12,'What is statistical significance vs practical significance?','Statistical significance means the result is unlikely due to chance (p < 0.05). Practical significance means the effect is large enough to matter in the real world. A website change improving conversion rate by 0.001% might be statistically significant with millions of users but practically meaningless. Always report both.',['statistics','statistical significance','practical significance']);
+add('stats',13,'What is variance inflation factor (VIF) and when is it used?','VIF measures how much the variance of a regression coefficient is inflated due to multicollinearity with other predictors. VIF > 5-10 indicates problematic multicollinearity. Used in multiple regression to check if independent variables are too correlated with each other — which makes coefficient estimates unreliable.',['statistics','VIF','multicollinearity','regression']);
+add('stats',14,'What is a confidence interval?','A 95% confidence interval means if you repeated the experiment 100 times, 95 of the resulting intervals would contain the true population parameter. It is NOT "95% probability the true value is in this interval." Wider intervals indicate less certainty. Used to communicate uncertainty in A/B test results and survey estimates.',['statistics','confidence interval','uncertainty']);
+add('stats',15,'What is skewness in data and how does it affect analysis?','Skewness measures asymmetry of a distribution. Right/positive skew — tail extends right (most values low, few very high — like income). Left/negative skew — tail extends left. In right-skewed data, mean > median > mode. Log transformation normalizes right-skewed data. Use median for central tendency in skewed data.',['statistics','skewness','distribution','transformation']);
+
+// Data Cleaning — 15 questions
+add('cleaning',1,'What are the most common data quality issues?','Missing values in critical columns. Duplicate records from multiple sources or system glitches. Inconsistent text ("delhi" vs "Delhi" vs "DELHI"). Wrong data types (dates as strings). Outliers from data entry errors. Structural issues like merged cells in Excel. I approach each systematically: audit first, then clean in a documented reproducible way.',['data cleaning','data quality','missing values']);
+add('cleaning',2,'What is the correct order for data cleaning steps?','1-Fix headers. 2-Set data types. 3-Remove unwanted rows (duplicates, blanks, errors). 4-Remove unwanted columns. 5-Clean text (trim, case, typos). 6-Handle nulls. 7-Rename columns. 8-Add calculated columns. 9-Reorder columns. 10-Validate and review. Order matters — transforming dirty data propagates errors.',['data cleaning','process','order','best practices']);
+add('cleaning',3,'How do you handle missing data strategically?','MCAR (Missing Completely At Random) — impute safely. MAR (Missing At Random) — impute using related columns. MNAR (Missing Not At Random) — imputation introduces bias. Practical: numerical → mean or median (use median for skewed). Categorical → mode or "Unknown". Time series → forward fill. Always compare results with and without imputation.',['data cleaning','missing data','imputation']);
+add('cleaning',4,'How do you validate data after cleaning?','Check: row count decreased by expected amount after deduplication. Numeric columns have sensible min/max/mean. Date columns within expected range. Categorical columns have only expected unique values. Null counts are zero in critical columns. Key metric totals (revenue, order count) unchanged or changed by known amount.',['data cleaning','validation','data quality']);
+add('cleaning',5,'What is the difference between data cleaning and data transformation?','Cleaning fixes errors and inconsistencies — removing duplicates, handling nulls, fixing wrong types, standardizing text. Transformation reshapes or enriches for analysis — creating new columns, changing structure from wide to long, aggregating. Do cleaning first — transformation on dirty data propagates errors into analysis results.',['data cleaning','transformation','etl']);
+add('cleaning',6,'How do you handle inconsistent categorical values?','Run value_counts() on every categorical column. Identify typos, different capitalizations, abbreviations. Fix with: str.strip().str.title() in Pandas, Replace Values in Power Query, TRIM+PROPER in Excel. For complex cases use a lookup/mapping dictionary: df["City"].map({"delhi":"Delhi","Dlhi":"Delhi"}). Document all mappings.',['data cleaning','categorical','standardization']);
+add('cleaning',7,'How do you deal with outliers during data cleaning?','Detect with IQR method (Q1-1.5*IQR, Q3+1.5*IQR) or Z-score (beyond 3 std). Investigation before action: data entry error (fix or remove), measurement error (remove), legitimate extreme value (keep and document), fraud indicator (investigate separately). Never remove outliers automatically without understanding business context.',['data cleaning','outliers','IQR','z-score']);
+add('cleaning',8,'What is data profiling and how do you do it?','Data profiling systematically examines a dataset to understand its structure, content, and quality. Manual profiling: df.info(), df.describe(include="all"), df.isnull().sum(), df.duplicated().sum(), value_counts() per categorical column. Automated: ydata-profiling library generates HTML report. Always profile before any cleaning or analysis.',['data cleaning','data profiling','eda']);
+add('cleaning',9,'How do you handle wrong data types during cleaning?','In Pandas: df["Sales"].astype(float), pd.to_datetime(df["Date"], errors="coerce"), df["Qty"].astype(int). For strings with symbols: df["Price"].str.replace("₹","").str.replace(",","").astype(float). In Power Query: click column header → Data Type dropdown. In SQL: CAST(column AS DECIMAL). Always do type fixing as Step 2 after headers.',['data cleaning','data types','type conversion']);
+add('cleaning',10,'What is a data cleaning pipeline and how do you build one?','A function encapsulating all cleaning steps that can be applied to any dataset: def clean(df): df=df.copy(); df=df.drop_duplicates(subset=["ID"]); df=df.dropna(subset=["Sales"]); df["City"]=df["City"].str.strip().str.title(); df["Sales"]=pd.to_numeric(df["Sales"],errors="coerce"); return df. Call clean(new_df) on every new data load.',['data cleaning','pipeline','python','automation']);
+add('cleaning',11,'How do you standardize date formats?','In Pandas: pd.to_datetime(df["Date"], errors="coerce") handles most formats automatically. For ambiguous dates: pd.to_datetime(df["Date"], format="%d-%m-%Y"). errors="coerce" converts unparseable values to NaT instead of crashing. In Power Query: Change Type → Using Locale → select the date format and locale.',['data cleaning','dates','datetime','standardization']);
+add('cleaning',12,'What do you do when you find duplicate records?','First understand why: system imports, multiple data sources, merge errors. Count: df.duplicated(subset=["key_col"]).sum(). Inspect all involved: df[df.duplicated(subset=["key_col"],keep=False)]. Decision: keep first (most common), keep last (most recent), or keep based on a timestamp column. Document the decision.',['data cleaning','duplicates','deduplication']);
+add('cleaning',13,'How do you handle mixed data in a column that should be numeric?','df["Price"] = pd.to_numeric(df["Price"], errors="coerce") converts non-numeric values to NaN instead of crashing. Then inspect: df[df["Price"].isna()] to see what failed. Common issues: currency symbols, commas, spaces, text mixed in. Strip those first: df["Price"].str.replace("[^0-9.]","",regex=True).',['data cleaning','numeric','mixed data','type conversion']);
+add('cleaning',14,'What is data wrangling and how does it differ from cleaning?','Data wrangling (also called data munging) encompasses the entire process of preparing raw data for analysis — including cleaning, structuring, enriching, and validating. Data cleaning is a subset of wrangling focused specifically on fixing errors and inconsistencies. Wrangling also includes reshaping, merging, and creating derived features.',['data cleaning','data wrangling','etl','process']);
+add('cleaning',15,'How do you document your data cleaning decisions?','In Jupyter notebooks: markdown cells explaining each step and why. In Python scripts: comments and docstrings in cleaning functions. In Power Query: rename Applied Steps with descriptive names instead of default "Changed Type". Maintain a data changelog tracking: what was found, what was done, how many rows affected. Documentation enables reproducibility and knowledge transfer.',['data cleaning','documentation','best practices']);
+
+// Visualization — 10 questions
+add('viz',1,'How do you choose the right chart type?','Bar/column — compare categories. Line — trends over time. Scatter — correlation between two continuous variables. Pie/donut — part-of-whole with ≤5 slices. Histogram — distribution of one variable. Box plot — distributions across groups, outliers. Heat map — two-dimensional frequency. The reader should grasp the insight in under 5 seconds.',['visualization','chart selection','design']);
+add('viz',2,'What makes a data visualization effective?','Answers one clear question. Descriptive title stating the insight: "Revenue peaked in September" not "Monthly Revenue". Color used purposefully — not decoratively. No chart junk (unnecessary gridlines, borders, 3D effects). Consistent color across a report. Y-axis starts at zero for bar charts. Context through reference lines or targets.',['visualization','best practices','design']);
+add('viz',3,'What is data storytelling and the SCQA framework?','Data storytelling combines data, visuals, and narrative to drive decisions. SCQA: Situation (current state), Complication (problem or change), Question (what we need to know), Answer (the insight from data). A story answers: what happened, why, and what we should do. Goal: highlight the specific insight requiring action.',['visualization','storytelling','scqa','communication']);
+add('viz',4,'What is the difference between exploratory and explanatory visualization?','Exploratory — quick rough charts for the analyst\'s own understanding, discovering patterns. Never shown directly to stakeholders. Explanatory — polished, focused, designed to lead the viewer to one specific insight, with annotation and storytelling. Spend much more time on exploratory work but present only the explanatory output.',['visualization','exploratory','explanatory']);
+add('viz',5,'When should you NOT use a pie chart?','Never with more than 5 categories — small slices become unreadable. Never for time series data. Never when exact values matter — humans judge angles poorly. Never use 3D pie charts — they distort proportions. Use a bar chart when comparing parts to each other. Use donut chart with a key number in the center as a slightly better alternative.',['visualization','pie chart','design','antipatterns']);
+add('viz',6,'What is a dashboard and what makes a good one?','A dashboard is a visual display of key metrics and KPIs for a specific audience and purpose. Good dashboard: answers one business question per page, clear visual hierarchy (most important at top-left), consistent color and formatting, interactive filters, loads fast, fits on one screen without scrolling, has a clear title and data date.',['visualization','dashboard','design','best practices']);
+add('viz',7,'What is the difference between Matplotlib and Seaborn?','Matplotlib is the foundational Python plotting library — low-level, very flexible, requires many lines for attractive charts. Seaborn is built on Matplotlib with high-level functions and better defaults. sns.heatmap(), sns.boxplot(), sns.pairplot() create complex visualizations in one line. Use Seaborn for EDA; use Matplotlib for fine-grained control.',['visualization','matplotlib','seaborn','python']);
+add('viz',8,'How do you create a scatter plot for correlation analysis?','sns.scatterplot(x="Discount", y="Profit", data=df) basic scatter. Add hue: sns.scatterplot(x="Discount", y="Profit", hue="Category", data=df). Add regression line: sns.regplot(x="Discount", y="Profit", data=df). Use alpha<1 (e.g., alpha=0.3) to reveal overlapping points in dense data.',['visualization','scatter plot','correlation','seaborn']);
+add('viz',9,'How do you create a correlation heatmap in Python?','corr = df[["Sales","Profit","Discount"]].corr(). sns.heatmap(corr, annot=True, cmap="coolwarm", fmt=".2f", vmin=-1, vmax=1). annot=True shows correlation values. cmap="coolwarm" uses intuitive red (negative) to blue (positive) color scale. Square=True makes cells square.',['visualization','heatmap','correlation','seaborn']);
+add('viz',10,'What are the 5 chart principles every analyst should know?','1) One insight per chart. 2) Direct labeling beats legends when possible. 3) Sort bar charts by value (not alphabetically) unless order matters. 4) Use color to encode data, not just for aesthetics. 5) Remove everything that does not add information — every line, label, and color should earn its place.',['visualization','principles','design','best practices']);
+
+// General DA Concepts — 10 questions
+add('general',1,'What is the difference between descriptive, diagnostic, predictive, and prescriptive analytics?','Descriptive — what happened (reports, dashboards, totals). Diagnostic — why it happened (drill-down, root cause). Predictive — what will happen (ML models, forecasting). Prescriptive — what to do (optimization, recommendations). As a DA, I primarily work in descriptive and diagnostic with growing involvement in predictive.',['analytics','analytics types','framework']);
+add('general',2,'What is the difference between a KPI and a metric?','A metric is any measurable value — page views, orders, revenue. A KPI is a metric strategically important for measuring progress toward a business objective. Every KPI is a metric but not every metric is a KPI. Conversion rate is a KPI. Page views is a metric. Identify KPIs by asking: what decisions does this number drive?',['analytics','kpi','metric']);
+add('general',3,'What is a data pipeline (ETL/ELT)?','Extract (pull from databases, APIs, files) → Transform (clean, reshape, enrich) → Load (into data warehouse, dashboard). ELT loads raw data first, transforms in warehouse. As an analyst I build lightweight pipelines in Python running on a schedule, pulling fresh data, applying cleaning functions, outputting updated reports automatically.',['analytics','data pipeline','etl','elt']);
+add('general',4,'What is the difference between a data warehouse and a data lake?','Data warehouse — structured, processed data optimized for SQL and BI — BigQuery, Redshift, Snowflake. Schema-on-write. Fast for queries. Data lake — raw data in any format at low cost — schema-on-read. Suited for big data and ML. Most organizations use both: lake for raw storage, warehouse for business-ready queries.',['analytics','data warehouse','data lake','architecture']);
+add('general',5,'How do you communicate analysis results to non-technical stakeholders?','Lead with the insight and recommendation, not the methodology. Plain language: "customers in Delhi spend 40% more" not "mean exceeds population mean by 0.4 std". Simple chart types. Provide context with comparisons. Structure: situation → problem → what data shows → recommendation. Invite questions and confirm insight is actionable.',['analytics','communication','stakeholders']);
+add('general',6,'How do you handle conflicting data from different sources?','Document the discrepancy and magnitude. Investigate: same period? same filters? same business rules? Common causes: different date cutoffs, different metric definitions, pipeline delays. Trace each number to its source query. Establish a single source of truth. Document definitions in a data dictionary.',['analytics','data quality','reconciliation','governance']);
+add('general',7,'What is a data dictionary and why is it important?','Documents each field: name, description, data type, allowed values, source system, owner, and calculation logic if derived. Ensures all teams use the same metric definitions. Prevents the "which revenue number is correct" problem. Creating and maintaining a data dictionary is a mark of analytical maturity.',['analytics','data dictionary','documentation','governance']);
+add('general',8,'What is the difference between OLTP and OLAP?','OLTP (Online Transaction Processing) — optimized for frequent small transactions (INSERT/UPDATE/DELETE). Highly normalized. Production databases. OLAP (Online Analytical Processing) — optimized for complex queries on large historical data. Denormalized star schemas. Data warehouses. As an analyst I query OLAP systems (data warehouses) to avoid impacting production.',['analytics','oltp','olap','architecture']);
+add('general',9,'What is a surrogate key vs a natural key?','Natural key — real-world meaning like customer email or product code. Surrogate key — artificially generated identifier with no business meaning (auto-incrementing integer or UUID). Surrogate keys are preferred as primary keys: immutable (email can change, ID should not), shorter, more efficient for joins.',['analytics','surrogate key','natural key','database design']);
+add('general',10,'What is data governance?','Data governance is the framework of policies, processes, and standards ensuring data is accurate, accessible, consistent, and protected. Includes: data dictionary, data lineage tracking, access controls, data quality monitoring, and master data management. As an analyst, I contribute by documenting metrics clearly and flagging data quality issues proactively.',['analytics','data governance','data quality','process']);
+
+// Behavioral — 10 questions
+add('behavioral',1,'Tell me about yourself.','I am a recent Computer Science graduate from Chandigarh University with hands-on experience through four data science internships. I have worked with Python, SQL, Power BI, and Excel to clean data, build analytical pipelines, and create dashboards. At Codec Technologies I automated data cleaning using Pandas. I built a 3-page Power BI dashboard on Supermart data (published on Power BI Service) and an EDA notebook on GitHub. I am looking for a full-time data analyst role where I can apply these skills to real business problems and continue growing.',['behavioral','introduction']);
+add('behavioral',2,'What is your greatest strength as a data analyst?','Combining technical skills with clear communication. I focus on translating analytical output into a clear business insight with a specific recommendation. In my internships, I was consistently asked to present findings because I could explain complex patterns in plain language. Technically, I am most confident in SQL and Python data wrangling — I can take a messy dataset and build a clean, reproducible analysis pipeline efficiently.',['behavioral','strength']);
+add('behavioral',3,'What is your greatest weakness?','I am working on building deeper statistical knowledge. While confident with descriptive statistics and basic hypothesis testing, advanced techniques like regression modeling and time series forecasting require more practice. I am addressing this by applying statistical concepts in personal projects — recently implementing IQR-based outlier detection and correlation analysis between discount rates and profit margins on my Supermart project.',['behavioral','weakness','improvement']);
+add('behavioral',4,'Describe a time you dealt with a difficult data quality problem (STAR).','Situation: During internship at Prodigy InfoTech, I received a customer dataset for churn analysis. Task: Prepare it for analysis. Action: Found 18% nulls in tenure column, mixed date formats from two systems, and 340 duplicate customer IDs with slightly different name spellings. Built Python pipeline — median imputation for tenure by segment, standardized date parsing with pd.to_datetime(errors="coerce"), fuzzy matching for near-duplicate names. Result: Reduced nulls to under 2%, eliminated 340 duplicates, documented all decisions in a data quality report.',['behavioral','star','data quality','problem solving']);
+add('behavioral',5,'Tell me about a project you are proud of (STAR).','Situation: Internship at Unified Mentor — team needed an analysis of supermarket performance. Task: Build end-to-end analysis and dashboard. Action: Cleaned 9,994-row dataset in Python, built GroupBy analyses, created 10+ DAX measures in Power BI (YoY Growth, MoM Growth, Profit Margin %, MTD, YTD). Built 3-page dashboard published on Power BI Service. Result: Live shareable dashboard link on my resume. Identified West region contributing 31% of revenue and Eggs/Meat/Fish as highest revenue category — insights that informed category planning.',['behavioral','star','portfolio','power bi']);
+add('behavioral',6,'How do you prioritize when you have multiple analysis requests?','Assess urgency and business impact — board meeting request takes priority over routine weekly report. Communicate capacity honestly: if three things land at once, immediately inform each requester of estimated completion time. Break large requests into quick initial version and refined follow-up. Batch requests sharing data preparation steps. Escalate priority conflicts to manager rather than unilaterally deciding.',['behavioral','prioritization','time management']);
+add('behavioral',7,'Tell me about a time you learned a new tool quickly (STAR).','Situation: Joined Unified Mentor with limited Power BI exposure. Task: Deliver a Power BI dashboard in two weeks. Action: Identified exactly which features I needed (data loading, basic visuals, one DAX measure), learned only those first through Microsoft documentation and YouTube, built a working version in week 1, refined in week 2. Result: Dashboard delivered on time. Continued learning Power BI more deeply afterward, eventually mastering DAX time intelligence and row-level security.',['behavioral','star','learning','adaptability']);
+add('behavioral',8,'Where do you see yourself in 3 years?','Senior data analyst executing analyses independently and influencing data strategy. Deeper machine learning skills to move from descriptive to predictive analytics. Domain expertise in e-commerce or fintech. Involved in building data infrastructure — standardized reporting frameworks, data dictionaries, automated pipelines. Stronger stakeholder management skills to translate business problems into analytical questions.',['behavioral','career goals','ambition']);
+add('behavioral',9,'Why do you want to work as a data analyst?','Driven by finding patterns in data that lead to real decisions. I enjoy taking a raw, messy dataset and extracting something meaningful from it. I find it genuinely satisfying when an analysis I built leads to a business decision — a product change, budget reallocation, or process improvement. Data analysis sits at the intersection of technical problem solving and business impact — exactly where I want to be.',['behavioral','motivation','why da']);
+add('behavioral',10,'What questions do you have for us?','Three questions: First, what does the data stack look like here — which databases, BI tools, and languages does the team use? Second, what does a typical workflow look like from receiving an analysis request to delivering results — how much time is spent on data preparation versus analysis versus presentation? Third, what does success look like in this role after the first six months?',['behavioral','questions to ask','interview tips']);
+
+// ============================================================
+// STATE
+// ============================================================
+let activeSkill = 'all';
+let searchQuery = '';
+let darkMode = localStorage.getItem('darkMode') === 'true';
+
+if (darkMode) document.documentElement.classList.add('dark');
+
+// ============================================================
+// RENDER FUNCTIONS
+// ============================================================
+function renderRoadmap() {
+  const g = document.getElementById('roadmap-grid');
+  g.innerHTML = ROADMAP.map(p => `
+    <div class="card">
+      <div class="phase-num" style="background:${p.color}">${p.num}</div>
+      <div class="phase-title">Phase ${p.num}: ${p.title}</div>
+      ${p.skills.map(s => `<div class="phase-skill">${s}</div>`).join('')}
+    </div>
+  `).join('');
+}
+
+function renderFilters() {
+  const counts = {};
+  ALL_QA.forEach(q => { counts[q.skill] = (counts[q.skill] || 0) + 1; });
+  const f = document.getElementById('filters');
+  f.innerHTML = `<button class="filter-btn active" onclick="setSkill('all',this)">
+    All Skills <span class="filter-count">${ALL_QA.length}Q</span>
+  </button>` + SKILLS.map(s => `
+    <button class="filter-btn" onclick="setSkill('${s.id}',this)">
+      ${s.icon} ${s.name} <span class="filter-count">${counts[s.id]||0}Q</span>
+    </button>
+  `).join('');
+}
+
+function renderQA() {
+  let data = [...ALL_QA];
+  if (activeSkill !== 'all') data = data.filter(q => q.skill === activeSkill);
+  if (searchQuery.length > 1) {
+    const sq = searchQuery.toLowerCase();
+    data = data.filter(q =>
+      q.q.toLowerCase().includes(sq) ||
+      q.a.toLowerCase().includes(sq) ||
+      q.tags.some(t => t.toLowerCase().includes(sq))
+    );
+  }
+
+  const banner = document.getElementById('search-banner');
+  const noRes = document.getElementById('no-results');
+  const noResText = document.getElementById('no-results-text');
+
+  if (searchQuery.length > 1) {
+    banner.classList.add('visible');
+    document.getElementById('search-count-text').textContent = `Found ${data.length} result${data.length!==1?'s':''} for "${searchQuery}"`;
+  } else {
+    banner.classList.remove('visible');
+  }
+
+  if (data.length === 0) {
+    document.getElementById('qa-container').innerHTML = '';
+    noRes.style.display = 'block';
+    noResText.textContent = `No questions match "${searchQuery}". Try different keywords.`;
+    return;
+  }
+  noRes.style.display = 'none';
+
+  // Group by skill
+  const skillMeta = {};
+  SKILLS.forEach(s => { skillMeta[s.id] = s; });
+
+  const groups = {};
+  data.forEach(q => {
+    if (!groups[q.skill]) groups[q.skill] = [];
+    groups[q.skill].push(q);
+  });
+
+  const html = Object.entries(groups).map(([skill, qs]) => {
+    const meta = skillMeta[skill] || {icon:'📌', name:skill};
+    return `
+      <div class="skill-group fade-up">
+        <div class="skill-header">
+          <span class="skill-icon-large">${meta.icon}</span>
+          <div>
+            <div class="skill-name">${meta.name}</div>
+            <div class="skill-count">${qs.length} question${qs.length!==1?'s':''}</div>
+          </div>
+          <div class="divider"></div>
+        </div>
+        <div class="qa-list">
+          ${qs.map(q => renderQAItem(q)).join('')}
+        </div>
+      </div>
+    `;
+  }).join('');
+
+  document.getElementById('qa-container').innerHTML = html;
+}
+
+function renderQAItem(q) {
+  const hl = (text) => {
+    if (!searchQuery || searchQuery.length < 2) return text;
+    const re = new RegExp(`(${searchQuery.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')})`, 'gi');
+    return text.replace(re, '<mark>$1</mark>');
+  };
+  return `
+    <div class="qa-item" id="qa-${q.id}">
+      <button class="qa-q" onclick="toggleQA(${q.id})">
+        <span class="qa-num font-mono">Q${q.num}</span>
+        <span class="qa-text">${hl(q.q)}</span>
+        <svg class="qa-arrow" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/>
+        </svg>
+      </button>
+      <div class="qa-answer" id="ans-${q.id}">
+        <div class="qa-divider"></div>
+        <div class="qa-text-content">${hl(q.a)}</div>
+        <div class="tags">${q.tags.map(t=>`<span class="tag">${t}</span>`).join('')}</div>
+      </div>
+    </div>
+  `;
+}
+
+function renderTips() {
+  document.getElementById('tips-grid').innerHTML = TIPS.map(t => `
+    <div class="tip-card card">
+      <div class="tip-icon">${t.icon}</div>
+      <div class="tip-title">${t.title}</div>
+      <div class="tip-desc">${t.desc}</div>
+    </div>
+  `).join('');
+}
+
+function renderResources() {
+  document.getElementById('resources-grid').innerHTML = RESOURCES.map(r => `
+    <a href="${r.url}" target="_blank" rel="noopener" class="res-card">
+      <span class="res-icon">${r.icon}</span>
+      <div>
+        <div class="res-name">${r.name}</div>
+        <div class="res-desc">${r.desc}</div>
+      </div>
+      <svg class="res-arrow" width="14" height="14" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/>
+      </svg>
+    </a>
+  `).join('');
+}
+
+// ============================================================
+// INTERACTIONS
+// ============================================================
+function toggleQA(id) {
+  const item = document.getElementById('qa-'+id);
+  const ans = document.getElementById('ans-'+id);
+  const isOpen = item.classList.contains('open');
+  item.classList.toggle('open', !isOpen);
+  ans.style.display = isOpen ? 'none' : 'block';
+}
+
+function setSkill(skill, btn) {
+  activeSkill = skill;
+  document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  renderQA();
+}
+
+function doSearch(val) {
+  searchQuery = val.trim();
+  // Sync both inputs
+  document.getElementById('search-desktop').value = val;
+  document.getElementById('search-mobile').value = val;
+  renderQA();
+}
+
+function clearSearch() {
+  searchQuery = '';
+  document.getElementById('search-desktop').value = '';
+  document.getElementById('search-mobile').value = '';
+  document.getElementById('search-banner').classList.remove('visible');
+  renderQA();
+}
+
+function toggleDark() {
+  darkMode = !darkMode;
+  localStorage.setItem('darkMode', darkMode);
+  document.documentElement.classList.toggle('dark', darkMode);
+  document.getElementById('moon-icon').style.display = darkMode ? 'none' : 'block';
+  document.getElementById('sun-icon').style.display = darkMode ? 'block' : 'none';
+}
+
+function toggleMobileSearch() {
+  const ms = document.getElementById('mobile-search');
+  ms.classList.toggle('visible');
+  if (ms.classList.contains('visible')) {
+    document.getElementById('search-mobile').focus();
+  }
+}
+
+// Progress bar + back to top
+window.addEventListener('scroll', () => {
+  const winScroll = document.documentElement.scrollTop;
+  const height = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+  document.getElementById('progress').style.width = (winScroll/height*100) + '%';
+  const btn = document.getElementById('back-top');
+  btn.classList.toggle('visible', winScroll > 300);
+});
+
+// Set initial dark icon state
+if (darkMode) {
+  document.getElementById('moon-icon').style.display = 'none';
+  document.getElementById('sun-icon').style.display = 'block';
+}
+
+// ============================================================
+// INIT
+// ============================================================
+renderRoadmap();
+renderFilters();
+renderQA();
+renderTips();
+renderResources();
+</script>
+</body>
+</html>
